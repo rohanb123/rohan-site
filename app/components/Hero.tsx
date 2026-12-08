@@ -61,7 +61,6 @@ export default function Hero() {
         <div className="mt-6 grid max-w-[62rem] gap-x-12 gap-y-5 md:grid-cols-[1.2fr_1fr]">
           <div className="grid content-start gap-1.5">
             <p className="text-fg-muted">{site.whatIBuild}</p>
-            {site.interests && <p className="text-fg-muted">{site.interests}</p>}
             {site.currentlyBuilding && (
               <p className="text-fg-muted">
                 Currently building: <Copy text={site.currentlyBuilding} />

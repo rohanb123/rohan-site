@@ -6,8 +6,6 @@ export const site = {
   tagline: "Ex-IBM watsonx SDE Intern | CS @ UC Irvine",
   /** One line under the tagline. */
   whatIBuild: "Experience in AI, ML, embedded, backend and systems engineering.",
-  /** Hidden while empty. Fields Rohan wants to work in (not claimed as experience). */
-  interests: "Interested in AI/ML, systems and quantitative finance.",
   /** Hidden while empty. One line on what you're building right now. */
   currentlyBuilding: "",
   /** Hidden while empty. Availability line in the hero. */
