@@ -3,14 +3,9 @@
 
 export const site = {
   name: "Rohan Bharti",
-  tagline: "Ex-IBM watsonx SDE Intern | CS @ UC Irvine",
-  location: "San Francisco / Irvine",
-  /** The first-person intro under the name, one paragraph per string. Facts only, from the resume. */
-  intro: [
-    "I study computer science at UC Irvine, with concentrations in AI & machine learning and embedded systems.",
-    "This past summer I was a software developer intern on IBM watsonx, building an agentic ETL pipeline. I'm also a research engineer at the Xu Lab, mapping neural circuits across millions of brain cells.",
-    "Open to internships, part-time or full-time, any term.",
-  ],
+  tagline: "Computer Science @ UC Irvine",
+  /** The intro under the name, one paragraph per string. Just what Rohan wants to work on. */
+  intro: ["Interested in working on next-gen tech."],
 };
 
 /** Home-page sections, in page order. Shared by the header nav and the section labels. */

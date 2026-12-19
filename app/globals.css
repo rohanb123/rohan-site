@@ -23,7 +23,7 @@
 
   /* Spacing: one centered page width, everything left-aligned inside it */
   --space-gutter: clamp(1.25rem, 5vw, 3rem);
-  --space-section: clamp(3.5rem, 9vh, 5.5rem);
+  --space-section: clamp(2rem, 5vh, 3rem);
   --page: 62rem;
 }
 
@@ -67,7 +67,7 @@ body {
   background: var(--bg);
   color: var(--fg);
   font-family: var(--font-sans-face), sans-serif;
-  font-size: 1.125rem;
+  font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
