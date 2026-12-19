@@ -1,9 +1,9 @@
 import Logo from "./Logo";
 
 /**
- * One scannable line: logo, name, role, a dotted leader, then the dates. With details, the line is a native
- * <details> toggle (no JS) and its chevron turns when open; the details sit under the role column.
- * On phones the line stacks beside the logo: name, then role and dates.
+ * One scannable line at 14px: logo, name, role, a dotted leader, then the dates. With details, the line is a
+ * native <details> toggle (no JS) and its chevron turns when open; the details sit under the role column.
+ * On phones the line stacks beside the logo: name and dates, then the role.
  */
 export default function Row({
   name,
@@ -17,15 +17,15 @@ export default function Row({
   children?: React.ReactNode;
 }) {
   const line = (
-    <div className="flex items-start gap-4 py-2 sm:items-center">
+    <div className="flex min-h-10 items-center gap-3.5 text-sm">
       <Logo name={name} />
-      <div className="grid min-w-0 flex-1 gap-x-6 sm:grid-cols-[12rem_minmax(0,1fr)_auto] sm:items-baseline">
-        <h3 className="text-fg">{name}</h3>
-        <div className="flex min-w-0 items-baseline gap-4">
-          <span className="min-w-0 text-fg-muted sm:truncate sm:text-fg">{role}</span>
-          <span aria-hidden="true" className="hidden min-w-8 flex-1 translate-y-[-0.3em] border-b border-dotted border-fg-subtle/60 sm:block" />
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-4">
+        <h3 className="font-medium text-fg">{name}</h3>
+        <div className="col-span-2 row-start-2 flex min-w-0 items-baseline gap-3 sm:col-span-1 sm:row-start-auto">
+          <span className="min-w-0 text-fg-muted sm:text-fg">{role}</span>
+          <span aria-hidden="true" className="hidden min-w-4 flex-1 translate-y-[-0.3em] border-b-2 border-dotted border-fg-subtle/35 sm:block" />
         </div>
-        <span className="flex items-baseline gap-3 whitespace-nowrap text-fg-subtle">
+        <span className="col-start-2 row-start-1 flex items-baseline gap-2.5 whitespace-nowrap text-fg-subtle tabular-nums max-sm:text-xs sm:col-start-auto sm:row-start-auto">
           {meta}
           <svg
             viewBox="0 0 16 16"
@@ -46,7 +46,7 @@ export default function Row({
         <summary className="cursor-pointer list-none transition-colors duration-150 hover:[&_h3]:text-link [&::-webkit-details-marker]:hidden">
           {line}
         </summary>
-        <div className="pt-1 pb-4 pl-12 text-[0.9375rem] text-fg-muted sm:pl-[calc(3rem+12rem+1.5rem)]">{children}</div>
+        <div className="pt-2 pb-1 pl-[3.125rem] text-[0.8125rem] leading-[1.7] text-fg-muted sm:pl-[calc(3.125rem+10rem+1rem)]">{children}</div>
       </details>
     </li>
   );

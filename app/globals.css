@@ -18,13 +18,17 @@
   --accent: #86d4ee; /* 11.7:1 on --bg */
   --link: var(--accent);
 
+  /* The sky band at the top of the page (SkyBand): cobalt overhead, a mid blue for the planet's shadow side */
+  --sky-top: #0e2a63;
+  --sky-mid: #1856a8;
+
   /* Structure: thin rules, tinted with the accent rather than gray */
   --rule: color-mix(in oklab, var(--accent) 16%, transparent);
 
   /* Spacing: one centered page width, everything left-aligned inside it */
   --space-gutter: clamp(1.25rem, 5vw, 3rem);
-  --space-section: clamp(2rem, 5vh, 3rem);
-  --page: 62rem;
+  --space-section: 2.75rem;
+  --page: 50rem; /* 800px */
 }
 
 @theme inline {
@@ -36,7 +40,7 @@
   --color-link: var(--link);
   --color-rule: var(--rule);
 
-  --font-display: var(--font-display-face);
+  --font-display: var(--font-sans-face);
   --font-sans: var(--font-sans-face);
 
   --spacing-gutter: var(--space-gutter);
@@ -47,13 +51,6 @@
 html {
   color-scheme: dark;
   background: var(--bg);
-}
-
-/* Everything is sized in rem, so this one value scales the whole site. Phones keep the 16px default. */
-@media (min-width: 768px) {
-  html {
-    font-size: 112.5%;
-  }
 }
 
 /* Only after the first interaction (FIRST_VIEW_SCRIPT), so a reload never glides */
@@ -92,11 +89,6 @@ body::after {
 ::selection {
   background: color-mix(in oklab, var(--accent) 35%, transparent);
   color: var(--fg);
-}
-
-/* Display type: Archivo pushed wide on its width axis */
-.font-display {
-  font-variation-settings: "wdth" 125;
 }
 
 /* Text links: horizon cyan (--link), with a faint underline that firms up on hover */

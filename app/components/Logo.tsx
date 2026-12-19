@@ -10,7 +10,7 @@ export default function Logo({ name }: { name: string }) {
   return (
     <span
       aria-hidden="true"
-      className="flex size-8 shrink-0 max-sm:mt-0.5 items-center justify-center bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] font-display text-sm text-fg-muted"
+      className="flex size-8 shrink-0 max-sm:mt-0.5 items-center justify-center bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] text-sm font-medium text-fg-muted"
     >
       {name[0]}
     </span>

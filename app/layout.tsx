@@ -1,18 +1,11 @@
 import type { Metadata } from "next";
-import { Archivo, Schibsted_Grotesk } from "next/font/google";
+import { Instrument_Sans } from "next/font/google";
 import "./globals.css";
 
-// Display: name, headings and section labels. Variable, so it can be pushed wide on its width axis (.font-display).
-const display = Archivo({
-  variable: "--font-display-face",
-  subsets: ["latin"],
-  axes: ["wdth"],
-});
-
-// Body: 400 for running text, 500 reserved for small UI emphasis.
-const sans = Schibsted_Grotesk({
+// One family for everything (experiment): Instrument Sans, 400 for text, 500 for names, 600 for the page's name.
+const sans = Instrument_Sans({
   variable: "--font-sans-face",
-  weight: ["400", "500"],
+  weight: ["400", "500", "600"],
   subsets: ["latin"],
 });
 
@@ -36,7 +29,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       // FIRST_VIEW_SCRIPT sets data-smooth on the first interaction
       suppressHydrationWarning
-      className={`${display.variable} ${sans.variable} h-full antialiased`}
+      className={`${sans.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col bg-bg text-fg">
         <script dangerouslySetInnerHTML={{ __html: FIRST_VIEW_SCRIPT }} />

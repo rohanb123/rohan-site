@@ -1,37 +1,38 @@
 import { projects } from "../content/resume";
-import Row from "./Row";
 import Section from "./Section";
+import SocialIcon from "./SocialIcon";
 
-/** Projects in the same lines as Work, newest first; open a line for what it is, the stack and the repo. */
+/**
+ * Projects as a two-column grid of short entries, unlike the Work lines: name, the full one-line summary,
+ * the stack and a small square "Code" link. Newest first; no dates shown.
+ */
 export default function Projects() {
   // Stable sort, so same-year projects keep their order in resume.ts
   const byYear = [...projects].sort((a, b) => Number(b.year) - Number(a.year));
 
   return (
     <Section id="projects">
-      <ol>
+      <ul className="-mx-3 grid gap-1 sm:grid-cols-2">
         {byYear.map((p) => (
-          <Row key={p.id} name={p.name} role={p.summary} meta={p.year}>
-            <p>{p.summary}</p>
-            {p.points.length > 0 && (
-              <ul className="mt-2 grid list-['–__'] gap-1.5 pl-5">
-                {p.points.map((pt) => (
-                  <li key={pt}>{pt}</li>
-                ))}
-              </ul>
+          <li key={p.id} className="px-3 py-3">
+            <h3 className="text-sm font-medium">{p.name}</h3>
+            <p className="mt-1 text-[0.8125rem] leading-normal text-fg-muted">{p.summary}</p>
+            <p className="mt-1 text-xs text-fg-subtle">{p.stack.join(" · ")}</p>
+            {p.url && (
+              <a
+                href={p.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-2.5 inline-flex items-center gap-1.5 bg-[color-mix(in_oklab,var(--fg)_6%,transparent)] px-2 py-1 text-xs text-fg-muted transition-colors duration-150 hover:bg-[color-mix(in_oklab,var(--fg)_11%,transparent)] hover:text-fg [&_svg]:size-3"
+              >
+                <SocialIcon name="github" />
+                Code
+                <span className="sr-only">: {p.name} on GitHub (opens in a new tab)</span>
+              </a>
             )}
-            <p className="mt-2 flex flex-wrap gap-x-5 text-fg-subtle">
-              <span>{p.stack.join(", ")}</span>
-              {p.url && (
-                <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-link">
-                  Code
-                  <span className="sr-only">: {p.name} on GitHub (opens in a new tab)</span>
-                </a>
-              )}
-            </p>
-          </Row>
+          </li>
         ))}
-      </ol>
+      </ul>
     </Section>
   );
 }

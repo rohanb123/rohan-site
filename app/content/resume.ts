@@ -58,7 +58,7 @@ export const work: Job[] = [
     role: "Director of Technology, Consultant",
     dates: "Sep 2026 – Present",
     location: "Irvine, CA",
-    summary: "Building for SanDisk, Mastercard, BeReal and more.",
+    summary: "Building for Microsoft, Salesforce, SanDisk, Mastercard and more.",
     points: [],
   },
   {
@@ -98,6 +98,26 @@ export const work: Job[] = [
 ];
 
 export const projects: Project[] = [
+  {
+    id: "exchange-latency",
+    name: "exchange-latency",
+    year: "2026",
+    stack: ["Python", "asyncio", "pcap", "Statistics"],
+    summary:
+      "Reverse-engineering how crypto exchanges deliver market data, from nanosecond timestamps and 26.2M captured packets.",
+    points: [],
+    url: "https://github.com/rohanb123/exchange-latency",
+  },
+  {
+    id: "aero-rt",
+    name: "aero-rt",
+    year: "2026",
+    stack: ["C++20", "EKF", "Lock-free", "Monte Carlo"],
+    summary:
+      "A deterministic C++20 flight simulator: a 1 kHz allocation-free control loop, bit-exact replay and a lane-batched Monte Carlo engine.",
+    points: [],
+    url: "https://github.com/rohanb123/aero-rt",
+  },
   {
     id: "rover",
     name: "Autonomous Rover",
