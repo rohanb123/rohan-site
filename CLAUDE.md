@@ -2,8 +2,10 @@
 
 # Design rules
 
-> **Branch `experiment/blue-hour` overrides the rules below where they conflict.** Mood taken from a painted
-> night-sky reference (cobalt overhead, cyan glow at the horizon); the reference image itself is never used.
+> **Current design ("Blue hour", Dec 2026). Where the older rules below conflict, this wins.** Mood taken from a
+> painted night-sky reference (cobalt overhead, cyan glow at the horizon); the reference image itself is never used.
+> The older sections below (Liquify name, orange paint, Archivo, fixed header, two-column sections) describe the
+> previous design and no longer apply where they conflict.
 > - Look: "Blue hour" (chosen from three). Night navy `--bg #08101e`, ice white `--fg #e7edf5`, one horizon-cyan
 >   accent `--accent #8cc4e6` (links, focus, the copied check). Header band: the towers photo graded to blue hour
 >   (`port1-5-blue.jpg` via `scripts/bake-bluehour.py`, `HeaderSky.tsx`), dimmed and fading into the page.
@@ -16,7 +18,7 @@
 >   next-gen tech." Work and School are single lines (`Row.tsx`: logo / name / role / dotted leader / dates / chevron)
 >   that open as native `<details>` to a one-line summary. Projects are a different shape: a 2-column grid of name,
 >   full summary, stack and a square "Code" link, no dates, no truncation. Photography shows all three photos. No Contact section.
->   Logos in `assets/logos` (`content/logos.ts`); IBM and ICG are white marks, CareTech is its LinkedIn logo; orgs without a logo get a letter tile.
+>   Logos in `assets/logos` (`content/logos.ts`); IBM and ICG are white marks, CareTech is its LinkedIn logo; a job with `showTeam` shows its team beside the org name, same size; orgs without a logo get a letter tile.
 
 The site should feel dark, warm and art-directed, like a record sleeve built around Rohan's own photographs.
 Restrained, never sweet or cute, and it must never distract from the content.

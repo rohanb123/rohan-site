@@ -22,10 +22,10 @@ export default function Row({
   const line = (
     <div className="flex min-h-10 items-center gap-3.5 text-[0.9375rem]">
       <Logo name={name} />
-      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 sm:grid-cols-[13rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-4">
+      <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 sm:grid-cols-[13.25rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-3">
         <h3 className="font-medium text-fg">
           {name}
-          {team && <span className="ml-1.5 text-[0.8125rem] font-normal text-fg-subtle">{team}</span>}
+          {team && <span className="font-normal text-fg-muted"> {team}</span>}
         </h3>
         <div className="col-span-2 row-start-2 flex min-w-0 items-baseline gap-3 sm:col-span-1 sm:row-start-auto">
           <span className="min-w-0 text-fg-muted sm:text-fg">{role}</span>
@@ -52,7 +52,7 @@ export default function Row({
         <summary className="cursor-pointer list-none transition-colors duration-150 hover:[&_h3]:text-link [&::-webkit-details-marker]:hidden">
           {line}
         </summary>
-        <div className="pt-2 pb-1 pl-[3.125rem] text-sm leading-[1.7] text-fg-muted sm:pl-[calc(3.125rem+13rem+1rem)]">{children}</div>
+        <div className="pt-2 pb-1 pl-[3.125rem] text-sm leading-[1.7] text-fg-muted sm:pl-[calc(3.125rem+13.25rem+0.75rem)]">{children}</div>
       </details>
     </li>
   );
