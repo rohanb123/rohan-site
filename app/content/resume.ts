@@ -3,6 +3,8 @@
 export type Job = {
   org: string;
   team?: string;
+  /** Show the team beside the org name in the Work line */
+  showTeam?: boolean;
   role: string;
   dates: string;
   location: string;
@@ -30,10 +32,11 @@ export const work: Job[] = [
   {
     org: "IBM",
     team: "watsonx.data intelligence",
+    showTeam: true,
     role: "Software Developer Intern",
     dates: "Jun 2026 – Sep 2026",
     location: "San Jose, CA",
-    summary: "Built an MCP-powered agentic ETL pipeline that pulls data into watsonx 5× faster.",
+    summary: "Built an MCP-powered agentic ETL pipeline that feeds an enterprise knowledge graph.",
     points: [
       "Increased ingestion throughput 5× by building an MCP-integrated agentic ETL pipeline with LLM batching.",
       "Cut LLM output 40% and per-call cost with a tiktoken budget, 3-tier field stripping and empty-response retries.",
@@ -66,7 +69,7 @@ export const work: Job[] = [
     role: "Software Consultant",
     dates: "Jan 2026 – Mar 2026",
     location: "Irvine, CA",
-    summary: "Segmented ~1.4M customers across 30 SoCal cafés with PostgreSQL and k-means.",
+    summary: "Built a PostgreSQL customer warehouse with k-means segmentation and Plotly dashboards for market analysis.",
     points: [
       "Built a PostgreSQL warehouse and k-means segments for ~830K Gen Z and ~600K Millennial customers across 30 SoCal sites.",
       "Sized a $7.8B café market (12.7% CAGR) in Plotly dashboards, ranking drivers (81% pricing, 71% taste).",
@@ -77,7 +80,7 @@ export const work: Job[] = [
     role: "Machine Learning Engineer",
     dates: "Oct 2025 – Mar 2026",
     location: "Irvine, CA",
-    summary: "Trained a meal-scanning YOLOv8 model, taking precision and recall from 63% to 95%.",
+    summary: "Trained a YOLOv8 meal-recognition model served through FastAPI for a cognitively accessible diet tracker.",
     points: [
       "Built a cognitively accessible diet tracker that scans meals with YOLOv8 (300 classes) served via FastAPI.",
       "Curated 28K+ images with HSV, scale and mosaic augmentation; ran ablations guided by confusion-matrix errors.",
@@ -89,7 +92,7 @@ export const work: Job[] = [
     role: "Software Engineer Intern",
     dates: "Jun 2023 – Oct 2023",
     location: "San Francisco, CA",
-    summary: "Predictive machine maintenance: traced 60% of breakdowns in 5M+ readings.",
+    summary: "Predictive maintenance: an Azure Data Explorer pipeline over embedded sensor data, clustering machine states to trace breakdowns.",
     points: [
       "Deployed a Node.js pipeline on Azure Data Explorer ingesting 5M+ sensor readings from embedded devices.",
       "Clustered machine-state data into 4 operational states, linking transitions to 60% of hardware breakdowns.",
