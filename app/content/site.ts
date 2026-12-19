@@ -14,7 +14,6 @@ export const sections = [
   { title: "Projects", id: "projects" },
   { title: "School", id: "education" },
   { title: "Photography", id: "photography" },
-  { title: "Contact", id: "contact" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];

@@ -1,4 +1,3 @@
-import Contact from "./components/Contact";
 import Education from "./components/Education";
 import Hero from "./components/Hero";
 import Photography from "./components/Photography";
@@ -9,13 +8,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <main className="flex-1">
+      <main className="flex-1 pb-20">
         <WorkLog />
         <Projects />
         <Education />
         <Photography />
       </main>
-      <Contact />
     </>
   );
 }

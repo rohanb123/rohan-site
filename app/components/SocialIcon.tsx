@@ -1,5 +1,20 @@
-/** Brand marks for the header links. Single-color, drawn with currentColor. */
-export default function SocialIcon({ name }: { name: "github" | "linkedin" }) {
+/** The one icon set: brand marks for the profile links, plus mail and check for the copy-email button. currentColor. */
+export default function SocialIcon({ name }: { name: "github" | "linkedin" | "mail" | "check" }) {
+  if (name === "mail") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.125rem] fill-none stroke-current stroke-[1.75]">
+        <rect x="2.75" y="5" width="18.5" height="14" />
+        <path d="m3 5.5 9 7 9-7" />
+      </svg>
+    );
+  }
+  if (name === "check") {
+    return (
+      <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.125rem] fill-none stroke-current stroke-[2]">
+        <path d="M4.5 12.5 9.5 17.5 19.5 6.5" />
+      </svg>
+    );
+  }
   if (name === "github") {
     return (
       <svg viewBox="0 0 24 24" aria-hidden="true" className="size-[1.125rem] fill-current">

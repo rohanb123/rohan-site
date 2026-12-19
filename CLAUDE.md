@@ -4,18 +4,17 @@
 
 > **Branch `experiment/blue-hour` overrides the rules below where they conflict.** Mood taken from a painted
 > night-sky reference (cobalt overhead, cyan glow at the horizon); the reference image itself is never used.
-> - Atmosphere: a static night-sky band at the top (`SkyBand.tsx`: cobalt `--sky-top` fading into the page, seeded
->   stars, one ringed planet), so the page doesn't open on a bare name. No hero photo.
-> - Palette: night navy `--bg #070d1c`, ice white `--fg #e6eef7`, one accent: horizon cyan `--accent #86d4ee`,
->   also the link color. No orange, no painted name (LiquidName removed). Cyan is allowed in the UI on this branch.
-> - Type (experiment): one family, Instrument Sans (400 text, 500 names, 600 the page name). Sizes follow
->   jeffreyszhou.com: 26px name, 16px intro, 14px rows, 13px details and project summaries, 800px page, no rem scaling.
+> - **Three looks under test** (`?look=a|b|c`, switcher bottom-right `LookSwitch.tsx`, tokens per `html[data-look]`
+>   in `globals.css`, header bands in `HeaderSky.tsx`). a Ink: Geist, near-black, cobalt wash. b Blue hour:
+>   Instrument Serif name + Geist, the blue towers photo as the band. c Horizon: Manrope, painted-style horizon with
+>   two ridges. When one is chosen, delete the others, LookSwitch and the look script, and fold the tokens into :root.
+> - Sizes follow jeffreyszhou.com: 26px name, 16px intro, 14px rows, 13px details and project summaries, 800px page.
 > - Layout (after jeffreyszhou.com, dense so most of the work shows on the first screen): one 50rem page (`--page`),
->   left-aligned. Name, "Computer Science @ UC Irvine", GitHub/LinkedIn icons right, then "Interested in working on
+>   left-aligned. Name, "Computer Science @ UC Irvine", mail (click copies, shows a check) / GitHub / LinkedIn icons right, then "Interested in working on
 >   next-gen tech." Work and School are single lines (`Row.tsx`: logo / name / role / dotted leader / dates / chevron)
 >   that open as native `<details>` to a one-line summary. Projects are a different shape: a 2-column grid of name,
->   full summary, stack and a square "Code" link, no dates, no truncation. Photography shows all three photos.
->   Logos in `assets/logos` (`content/logos.ts`); IBM and ICG are white marks; orgs without a logo get a letter tile.
+>   full summary, stack and a square "Code" link, no dates, no truncation. Photography shows all three photos. No Contact section.
+>   Logos in `assets/logos` (`content/logos.ts`); IBM and ICG are white marks, CareTech is its LinkedIn logo; orgs without a logo get a letter tile.
 
 The site should feel dark, warm and art-directed, like a record sleeve built around Rohan's own photographs.
 Restrained, never sweet or cute, and it must never distract from the content.

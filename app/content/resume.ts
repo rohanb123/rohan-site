@@ -100,7 +100,7 @@ export const work: Job[] = [
 export const projects: Project[] = [
   {
     id: "exchange-latency",
-    name: "exchange-latency",
+    name: "Exchange Latency",
     year: "2026",
     stack: ["Python", "asyncio", "pcap", "Statistics"],
     summary:
@@ -110,7 +110,7 @@ export const projects: Project[] = [
   },
   {
     id: "aero-rt",
-    name: "aero-rt",
+    name: "Deterministic Autopilot Engine",
     year: "2026",
     stack: ["C++20", "EKF", "Lock-free", "Monte Carlo"],
     summary:

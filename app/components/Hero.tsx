@@ -1,22 +1,31 @@
 import { contact } from "../content/resume";
 import { site } from "../content/site";
-import SkyBand from "./SkyBand";
+import CopyEmail from "./CopyEmail";
+import HeaderSky from "./HeaderSky";
 import SocialIcon from "./SocialIcon";
 
-/** Top of the page under a strip of night sky (SkyBand): name and one line, profile icons right, then the intro. */
+const iconClass = "flex size-10 items-center justify-center text-fg-muted transition-colors duration-150 hover:text-fg [&_svg]:size-5";
+
+/** Top of the page over the header band (HeaderSky): name and one line, then mail, GitHub and LinkedIn icons, then the intro. */
 export default function Hero() {
+  const email = contact.find((c) => c.label === "Email")!;
   const profiles = contact.filter((c) => c.icon);
 
   return (
     <header id="top" className="relative isolate">
-      <SkyBand />
-      <div className="mx-auto w-full max-w-page px-gutter pt-[8.5rem]">
+      <HeaderSky />
+      <div className="mx-auto w-full max-w-page px-gutter pt-[var(--header-pt)]">
         <div className="flex items-center justify-between gap-6">
           <div>
-            <h1 className="text-[1.625rem] leading-none font-semibold tracking-[-0.02em]">{site.name}</h1>
+            <h1 className="font-name text-[length:var(--name-size)] leading-none font-[number:var(--name-weight)] tracking-[var(--name-tracking)]">
+              {site.name}
+            </h1>
             <p className="mt-2 text-[0.9375rem] text-fg-muted">{site.tagline}</p>
           </div>
-          <ul aria-label="Profiles" className="-mr-2 flex shrink-0 items-center gap-1">
+          <ul aria-label="Contact" className="-mr-2 flex shrink-0 items-center gap-0.5">
+            <li>
+              <CopyEmail email={email.value} className={iconClass} />
+            </li>
             {profiles.map((c) => (
               <li key={c.label}>
                 <a
@@ -25,7 +34,7 @@ export default function Hero() {
                   rel="noopener noreferrer"
                   aria-label={`${c.label} (opens in a new tab)`}
                   title={c.label}
-                  className="flex size-10 items-center justify-center text-fg-muted transition-colors duration-150 hover:text-fg [&_svg]:size-5"
+                  className={iconClass}
                 >
                   <SocialIcon name={c.icon!} />
                 </a>

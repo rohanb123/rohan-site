@@ -4,31 +4,98 @@
    Design tokens: the single source of truth for color, type and spacing.
    See CLAUDE.md for the rules behind them.
    ------------------------------------------------------------------ */
+:root,
+html[data-look="a"] {
+  /* Look a, Ink: near-black with a trace of blue, warm off-white text, a soft periwinkle accent. Geist. */
+  --bg: #0b0c0f;
+  --fg: #ecebe7; /* never #fff */
+  --fg-muted: #a3a5ac;
+  --fg-subtle: #80838c; /* 5.2:1 on --bg, the dimmest allowed text */
+  --accent: #a8bde3; /* links, focus, selection; 10.3:1 */
+
+  --font-body: var(--ff-geist);
+  --font-name: var(--ff-geist);
+  --name-size: 1.625rem;
+  --name-weight: 600;
+  --name-tracking: -0.025em;
+
+  --sky-h: 300px;
+  --header-pt: 6.5rem;
+}
+
+html[data-look="b"] {
+  /* Look b, Blue hour: night navy and ice white from the graded towers photo, a horizon-cyan accent.
+     Instrument Serif for the name, Geist for text. */
+  --bg: #08101e;
+  --fg: #e7edf5;
+  --fg-muted: #a7b3c4;
+  --fg-subtle: #7f8ca1; /* 5.6:1 */
+  --accent: #8cc4e6; /* 10.1:1 */
+
+  --font-body: var(--ff-geist);
+  --font-name: var(--ff-serif);
+  --name-size: 2.375rem;
+  --name-weight: 400;
+  --name-tracking: -0.01em;
+
+  --sky-h: 300px;
+  --header-pt: 12.5rem;
+}
+
+html[data-look="c"] {
+  /* Look c, Horizon: deep navy under a painted-style horizon (cobalt, cyan glow, two ridges). Manrope. */
+  --bg: #0a0f1b;
+  --fg: #e9ecf2;
+  --fg-muted: #a5adbd;
+  --fg-subtle: #7e889b; /* 5.4:1 */
+  --accent: #9ccbe0; /* 11:1 */
+
+  --font-body: var(--ff-manrope);
+  --font-name: var(--ff-manrope);
+  --name-size: 1.625rem;
+  --name-weight: 700;
+  --name-tracking: -0.03em;
+
+  --sky-h: 240px;
+  --header-pt: 15rem;
+}
+
 :root {
-  /* Base: night navy, the top of a blue-hour sky. Not neutral black. Also the darkest stop of the photo grade
-     (scripts/bake-bluehour.py), so the hero photo's shadows are the page itself. */
-  --bg: #070d1c;
-
-  /* Content layer */
-  --fg: #e6eef7; /* ice white, never #fff */
-  --fg-muted: #a6b4c8;
-  --fg-subtle: #7d8da6; /* 5.75:1 on --bg, the dimmest allowed text */
-
-  /* The one accent: horizon cyan, the glow where the sky meets the light. Rules, focus, selection, links. */
-  --accent: #86d4ee; /* 11.7:1 on --bg */
   --link: var(--accent);
-
-  /* The sky band at the top of the page (SkyBand): cobalt overhead, a mid blue for the planet's shadow side */
-  --sky-top: #0e2a63;
-  --sky-mid: #1856a8;
-
-  /* Structure: thin rules, tinted with the accent rather than gray */
   --rule: color-mix(in oklab, var(--accent) 16%, transparent);
 
   /* Spacing: one centered page width, everything left-aligned inside it */
   --space-gutter: clamp(1.25rem, 5vw, 3rem);
   --space-section: 2.75rem;
   --page: 50rem; /* 800px */
+}
+
+/* Header bands (HeaderSky): only the current look's band shows */
+.sky-a {
+  background: radial-gradient(ellipse 70% 100% at 50% 0%, #15295a 0%, color-mix(in oklab, #15295a 35%, transparent) 40%, transparent 75%);
+}
+.sky-b,
+.sky-c {
+  display: none;
+}
+html[data-look="b"] .sky-a,
+html[data-look="c"] .sky-a {
+  display: none;
+}
+html[data-look="b"] .sky-b,
+html[data-look="c"] .sky-c {
+  display: block;
+}
+.font-name {
+  font-family: var(--font-name), sans-serif;
+}
+/* Look switcher: mark the current look */
+:root:not([data-look]) .look-a,
+html[data-look="a"] .look-a,
+html[data-look="b"] .look-b,
+html[data-look="c"] .look-c {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--fg) 10%, transparent);
 }
 
 @theme inline {
@@ -40,8 +107,7 @@
   --color-link: var(--link);
   --color-rule: var(--rule);
 
-  --font-display: var(--font-sans-face);
-  --font-sans: var(--font-sans-face);
+  --font-sans: var(--font-body);
 
   --spacing-gutter: var(--space-gutter);
   --spacing-section: var(--space-section);
@@ -63,7 +129,7 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--font-sans-face), sans-serif;
+  font-family: var(--font-body), sans-serif;
   font-size: 1rem;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
