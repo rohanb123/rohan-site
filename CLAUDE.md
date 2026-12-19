@@ -4,11 +4,13 @@
 
 > **Branch `experiment/blue-hour` overrides the rules below where they conflict.** Mood taken from a painted
 > night-sky reference (cobalt overhead, cyan glow at the horizon); the reference image itself is never used.
-> - **Three looks under test** (`?look=a|b|c`, switcher bottom-right `LookSwitch.tsx`, tokens per `html[data-look]`
->   in `globals.css`, header bands in `HeaderSky.tsx`). a Ink: Geist, near-black, cobalt wash. b Blue hour:
->   Instrument Serif name + Geist, the blue towers photo as the band. c Horizon: Manrope, painted-style horizon with
->   two ridges. When one is chosen, delete the others, LookSwitch and the look script, and fold the tokens into :root.
-> - Sizes follow jeffreyszhou.com: 26px name, 16px intro, 14px rows, 13px details and project summaries, 800px page.
+> - Look: "Blue hour" (chosen from three). Night navy `--bg #08101e`, ice white `--fg #e7edf5`, one horizon-cyan
+>   accent `--accent #8cc4e6` (links, focus, the copied check). Header band: the towers photo graded to blue hour
+>   (`port1-5-blue.jpg` via `scripts/bake-bluehour.py`, `HeaderSky.tsx`), dimmed and fading into the page.
+> - Type: Instrument Serif for the name only (42px, 400); Hanken Grotesk for everything else (400, 500 for names),
+>   picked over Geist, Figtree, Instrument Sans, Schibsted and Plex as the best match for the serif.
+> - Sizes start from jeffreyszhou.com, one step up: 17px intro, 15px rows and project names, 14px details and
+>   project summaries, 800px page.
 > - Layout (after jeffreyszhou.com, dense so most of the work shows on the first screen): one 50rem page (`--page`),
 >   left-aligned. Name, "Computer Science @ UC Irvine", mail (click copies, shows a check) / GitHub / LinkedIn icons right, then "Interested in working on
 >   next-gen tech." Work and School are single lines (`Row.tsx`: logo / name / role / dotted leader / dates / chevron)

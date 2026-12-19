@@ -14,13 +14,13 @@ export default function Hero() {
   return (
     <header id="top" className="relative isolate">
       <HeaderSky />
-      <div className="mx-auto w-full max-w-page px-gutter pt-[var(--header-pt)]">
+      <div className="mx-auto w-full max-w-page px-gutter pt-[12.5rem]">
         <div className="flex items-center justify-between gap-6">
           <div>
-            <h1 className="font-name text-[length:var(--name-size)] leading-none font-[number:var(--name-weight)] tracking-[var(--name-tracking)]">
+            <h1 className="font-name text-[2.625rem] leading-none font-normal tracking-[-0.01em]">
               {site.name}
             </h1>
-            <p className="mt-2 text-[0.9375rem] text-fg-muted">{site.tagline}</p>
+            <p className="mt-2 text-fg-muted">{site.tagline}</p>
           </div>
           <ul aria-label="Contact" className="-mr-2 flex shrink-0 items-center gap-0.5">
             <li>
@@ -43,7 +43,7 @@ export default function Hero() {
           </ul>
         </div>
 
-        <div className="mt-7 grid gap-3 leading-[1.65]">
+        <div className="mt-7 grid gap-3 text-[1.0625rem] leading-[1.65]">
           {site.intro.map((p) => (
             <p key={p}>{p}</p>
           ))}

@@ -15,9 +15,9 @@ export default function Projects() {
       <ul className="-mx-3 grid gap-1 sm:grid-cols-2">
         {byYear.map((p) => (
           <li key={p.id} className="px-3 py-3">
-            <h3 className="text-sm font-medium">{p.name}</h3>
-            <p className="mt-1 text-[0.8125rem] leading-normal text-fg-muted">{p.summary}</p>
-            <p className="mt-1 text-xs text-fg-subtle">{p.stack.join(" · ")}</p>
+            <h3 className="text-[0.9375rem] font-medium">{p.name}</h3>
+            <p className="mt-1 text-sm leading-normal text-fg-muted">{p.summary}</p>
+            <p className="mt-1 text-[0.8125rem] text-fg-subtle">{p.stack.join(" · ")}</p>
             {p.url && (
               <a
                 href={p.url}

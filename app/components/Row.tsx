@@ -1,7 +1,7 @@
 import Logo from "./Logo";
 
 /**
- * One scannable line at 14px: logo, name, role, a dotted leader, then the dates. With details, the line is a
+ * One scannable line at 15px: logo, name, role, a dotted leader, then the dates. With details, the line is a
  * native <details> toggle (no JS) and its chevron turns when open; the details sit under the role column.
  * On phones the line stacks beside the logo: name and dates, then the role.
  */
@@ -17,7 +17,7 @@ export default function Row({
   children?: React.ReactNode;
 }) {
   const line = (
-    <div className="flex min-h-10 items-center gap-3.5 text-sm">
+    <div className="flex min-h-10 items-center gap-3.5 text-[0.9375rem]">
       <Logo name={name} />
       <div className="grid min-w-0 flex-1 grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 sm:grid-cols-[10rem_minmax(0,1fr)_auto] sm:items-baseline sm:gap-x-4">
         <h3 className="font-medium text-fg">{name}</h3>
@@ -46,7 +46,7 @@ export default function Row({
         <summary className="cursor-pointer list-none transition-colors duration-150 hover:[&_h3]:text-link [&::-webkit-details-marker]:hidden">
           {line}
         </summary>
-        <div className="pt-2 pb-1 pl-[3.125rem] text-[0.8125rem] leading-[1.7] text-fg-muted sm:pl-[calc(3.125rem+10rem+1rem)]">{children}</div>
+        <div className="pt-2 pb-1 pl-[3.125rem] text-sm leading-[1.7] text-fg-muted sm:pl-[calc(3.125rem+10rem+1rem)]">{children}</div>
       </details>
     </li>
   );
