@@ -4,13 +4,15 @@
 
 > **Branch `experiment/blue-hour` overrides the rules below where they conflict.** Mood taken from a painted
 > night-sky reference (cobalt overhead, cyan glow at the horizon); the reference image itself is never used.
-> - Atmosphere: the towers photo regraded to blue hour (`port1-5-blue.jpg`, baked by `scripts/bake-bluehour.py`
->   from the melt copy) as a full-bleed band at the top, sinking into the page.
+> - Atmosphere: the towers photo regraded to blue hour (`port1-5-blue.jpg`, baked by `scripts/bake-bluehour.py`)
+>   beside the intro, plus the palette. No full-bleed hero.
 > - Palette: night navy `--bg #070d1c`, ice white `--fg #e6eef7`, one accent: horizon cyan `--accent #86d4ee`,
 >   also the link color. No orange, no painted name (LiquidName removed). Cyan is allowed in the UI on this branch.
-> - Layout: one narrow left-aligned reading column (`--column`, 40rem), sections as a small label over a thin
->   rule, then plain lists (Work, Projects, School). No fixed header or mobile menu; links live in the hero
->   and Contact.
+> - Layout (after jeffreyszhou.com's readability, not copied): one 62rem page (`--page`), left-aligned. Name in
+>   mixed-case Archivo semibold with a one-line subtitle, profile icons right; a first-person intro in large
+>   bright type beside the blue towers photo, captioned with location and local time. Work, Projects and School
+>   are single scannable lines (`Row.tsx`: name / role / dotted leader / dates / chevron) that open as native
+>   `<details>` to show the resume bullets. Section labels are quiet mixed-case text. No fixed header or menu.
 
 The site should feel dark, warm and art-directed, like a record sleeve built around Rohan's own photographs.
 Restrained, never sweet or cute, and it must never distract from the content.

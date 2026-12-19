@@ -1,23 +1,28 @@
 import { work } from "../content/resume";
+import Row from "./Row";
 import Section from "./Section";
 
-/** Work as a plain list, newest first: org and dates on one line, the role under it, then one line on what was built. */
+/** Work, newest first: one line per job (org, role, dates); open a line for the details. */
 export default function WorkLog() {
   return (
     <Section id="work">
-      <ol className="grid gap-7">
+      <ol>
         {work.map((job) => (
-          <li key={job.org}>
-            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
-              <h3 className="font-display text-lg leading-snug">{job.org}</h3>
-              <p className="text-[0.9375rem] text-fg-subtle tabular-nums">{job.dates}</p>
-            </div>
-            <p className="text-[0.9375rem] text-fg-subtle">
-              {job.role}
-              {job.team && <>, {job.team}</>}
+          <Row key={job.org} name={job.org} role={job.role} meta={job.dates}>
+            <p className="text-fg-subtle">
+              {job.team && <>{job.team}, </>}
+              {job.location}
             </p>
-            <p className="mt-1.5 text-fg-muted">{job.summary}</p>
-          </li>
+            {job.points.length > 0 ? (
+              <ul className="mt-2 grid list-['–__'] gap-1.5 pl-5">
+                {job.points.map((pt) => (
+                  <li key={pt}>{pt}</li>
+                ))}
+              </ul>
+            ) : (
+              <p className="mt-2">{job.summary}</p>
+            )}
+          </Row>
         ))}
       </ol>
     </Section>

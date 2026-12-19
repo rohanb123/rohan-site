@@ -1,0 +1,48 @@
+/**
+ * One scannable line: name, role, a dotted leader, then the dates. With details, the line is a native
+ * <details> toggle (no JS) and a chevron turns to show it's open; the details sit under the role column.
+ * On phones the line stacks: name, then role and dates.
+ */
+export default function Row({
+  name,
+  role,
+  meta,
+  children,
+}: {
+  name: React.ReactNode;
+  role: React.ReactNode;
+  meta: React.ReactNode;
+  children?: React.ReactNode;
+}) {
+  const line = (
+    <div className="grid gap-x-6 gap-y-0.5 py-3.5 sm:grid-cols-[15rem_minmax(0,1fr)_auto] sm:items-baseline">
+      <h3 className="text-fg">{name}</h3>
+      <div className="flex min-w-0 items-baseline gap-4">
+        <span className="min-w-0 text-fg-muted sm:truncate sm:text-fg">{role}</span>
+        <span aria-hidden="true" className="hidden min-w-8 flex-1 translate-y-[-0.3em] border-b border-dotted border-fg-subtle/60 sm:block" />
+      </div>
+      <span className="flex items-baseline gap-3 text-fg-subtle whitespace-nowrap">
+        {meta}
+        <svg
+          viewBox="0 0 16 16"
+          aria-hidden="true"
+          className={`size-3.5 self-center fill-none stroke-current stroke-[1.5] transition-transform duration-150 group-open:rotate-90 ${children ? "" : "invisible"}`}
+        >
+          <path d="M6 3.5 10.5 8 6 12.5" />
+        </svg>
+      </span>
+    </div>
+  );
+
+  if (!children) return <li>{line}</li>;
+  return (
+    <li>
+      <details className="group">
+        <summary className="cursor-pointer list-none transition-colors duration-150 hover:[&_h3]:text-link [&::-webkit-details-marker]:hidden">
+          {line}
+        </summary>
+        <div className="pb-5 text-fg-muted sm:pl-[calc(15rem+1.5rem)]">{children}</div>
+      </details>
+    </li>
+  );
+}

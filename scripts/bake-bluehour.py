@@ -5,7 +5,7 @@ the page color, midtones go cobalt, and the brightest light (the sliver between 
 A little of the original color is kept so the photo still reads as a photo, not a flat duotone.
 
 usage (from the repo root):
-  python3 -I scripts/bake-bluehour.py assets/photography/port1-5-melt.jpg assets/photography/port1-5-blue.jpg
+  python3 -I scripts/bake-bluehour.py assets/photography/port1-5.jpg assets/photography/port1-5-blue.jpg
 Needs numpy and Pillow.
 """
 

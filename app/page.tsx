@@ -10,17 +10,12 @@ export default function Home() {
     <>
       <Hero />
       <main className="flex-1">
-        {/* Held back on first load (see FIRST_VIEW_SCRIPT in layout) until the visitor scrolls or clicks */}
-        <div data-below-fold>
-          <WorkLog />
-          <Projects />
-          <Education />
-          <Photography />
-        </div>
+        <WorkLog />
+        <Projects />
+        <Education />
+        <Photography />
       </main>
-      <div data-below-fold>
-        <Contact />
-      </div>
+      <Contact />
     </>
   );
 }
