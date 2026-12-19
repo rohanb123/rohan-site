@@ -1,20 +1,17 @@
 import Image from "next/image";
-import meltedTowers from "../../assets/photography/port1-5-melt.jpg";
+import blueTowers from "../../assets/photography/port1-5-blue.jpg";
 import { showcase } from "../content/photography";
 import { contact } from "../content/resume";
 import { site } from "../content/site";
 import Copy from "./Copy";
 import CopyEmail from "./CopyEmail";
-import LiquidName from "./LiquidName";
 import LocalTime from "./LocalTime";
 import SocialIcon from "./SocialIcon";
 
 /**
- * Full-bleed hero on Rohan's towers photo: the sliver of sunset light falls toward the name. The photo runs
- * to the top edge under the see-through bar and fades into the page at the bottom (.hero-shade).
- * The photo is the Liquify-melted copy of the towers (scripts/bake-melt.py): its lower part runs down into the
- * page in streaks, and the sliver of light drips past the ledge. The last name is painted with liquid (LiquidName).
- * On load the photo opens out from the strip of light (.hero-open) and the name settles in (.hero-settle).
+ * The towers photo, regraded to blue hour (scripts/bake-bluehour.py), as a sky over the page: a full-bleed band
+ * whose sliver of light glows cyan-white and whose lower half melts into the night navy (.hero-shade).
+ * Below it, the reading column starts: name, one line on who Rohan is, a short note and the links.
  */
 export default function Hero() {
   const towers = showcase.find((p) => p.id === "port1-5")!;
@@ -22,66 +19,58 @@ export default function Hero() {
   const profiles = contact.filter((c) => c.icon);
 
   return (
-    <section id="top" className="relative isolate flex min-h-svh items-end pt-bar pb-[clamp(2.5rem,6vh,4rem)]">
-      <Image
-        src={meltedTowers}
-        alt={`${towers.alt}, the lower half melting down in streaks`}
-        fill
-        priority
-        placeholder="blur"
-        sizes="100vw"
-        className="hero-open -z-20 object-cover object-[42%_20%] brightness-[0.74]"
-      />
-      <div aria-hidden="true" className="hero-shade absolute inset-0 -z-10" />
+    <header id="top">
+      <div className="relative isolate h-[clamp(18rem,52svh,34rem)] overflow-hidden">
+        <Image
+          src={blueTowers}
+          alt={`${towers.alt}, graded to blue hour, the lower half melting into the page`}
+          fill
+          priority
+          placeholder="blur"
+          sizes="100vw"
+          className="hero-open -z-20 object-cover object-[44%_22%]"
+        />
+        <div aria-hidden="true" className="hero-shade absolute inset-0 -z-10" />
+      </div>
 
-      <div className="mx-auto w-full max-w-wide px-gutter">
-        {/* Where Rohan is and what time it is there: small, in the same voice as the section labels */}
-        <p className="mb-6 font-display text-[0.8125rem] tracking-[0.08em] text-fg/85 uppercase">
-          Based in <span className="whitespace-nowrap">{site.location}</span>
+      <div className="relative mx-auto -mt-16 max-w-column px-gutter">
+        <p className="font-display text-[0.8125rem] tracking-[0.08em] text-fg-muted uppercase">
+          <span className="whitespace-nowrap">{site.location}</span>
           <LocalTime />
         </p>
-        <h1 className="hero-settle font-display text-[clamp(2.25rem,6.5vw,5.5rem)] leading-[0.92] font-light tracking-[-0.03em] uppercase">
-          Rohan
-          <br />
-          <LiquidName text="Bharti" />
+        <h1 className="hero-settle mt-3 font-display text-[clamp(2rem,6vw,3rem)] leading-none font-light tracking-[-0.02em] uppercase">
+          {site.name}
         </h1>
-
-        {/* The tagline gets its own full-width line, sized to be read right after the name.
-            Each half stays whole, so a narrow screen breaks the line at the comma */}
-        <p className="mt-7 max-w-[62rem] text-[clamp(1.375rem,2.8vw,2.375rem)] leading-[1.2] tracking-[-0.01em]">
+        <p className="mt-4 text-lg text-fg">
           {site.tagline.split(" | ").map((part, i) => (
             <span key={part}>
-              {i > 0 && ", "}
+              {i > 0 && <span className="text-fg-subtle"> · </span>}
               <span className="whitespace-nowrap">{part}</span>
             </span>
           ))}
-          .
         </p>
 
-        <div className="mt-6 grid max-w-[62rem] gap-x-12 gap-y-5 md:grid-cols-[1.2fr_1fr]">
-          <div className="grid content-start gap-1.5">
-            <p className="text-fg-muted">{site.whatIBuild}</p>
-            {site.currentlyBuilding && (
-              <p className="text-fg-muted">
-                Currently building: <Copy text={site.currentlyBuilding} />
-              </p>
-            )}
-          </div>
-          <div className="grid content-start gap-1.5">
-            {site.openTo && <p className="text-fg-muted">{site.openTo}</p>}
-            <p className="flex flex-wrap items-center gap-x-6 gap-y-2">
-              <CopyEmail email={email.value} />
-              {profiles.map((c) => (
-                <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-2">
-                  <SocialIcon name={c.icon!} />
-                  {c.label}
-                  <span className="sr-only"> (opens in a new tab)</span>
-                </a>
-              ))}
+        <div className="mt-6 grid gap-3 text-fg-muted">
+          <p>{site.whatIBuild}</p>
+          {site.currentlyBuilding && (
+            <p>
+              Currently building: <Copy text={site.currentlyBuilding} />
             </p>
-          </div>
+          )}
+          {site.openTo && <p>{site.openTo}</p>}
         </div>
+
+        <p className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-2">
+          <CopyEmail email={email.value} />
+          {profiles.map((c) => (
+            <a key={c.label} href={c.href} target="_blank" rel="noopener noreferrer" className="text-link inline-flex items-center gap-2">
+              <SocialIcon name={c.icon!} />
+              {c.label}
+              <span className="sr-only"> (opens in a new tab)</span>
+            </a>
+          ))}
+        </p>
       </div>
-    </section>
+    </header>
   );
 }

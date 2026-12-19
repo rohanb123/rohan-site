@@ -22,9 +22,10 @@ export default function LocalTime() {
   return (
     <>
       {" "}
-      <span aria-hidden="true">—</span>{" "}
-      <span className="sr-only">, local time </span>
-      <time className="whitespace-nowrap">{time} PT</time>
+      <span className="whitespace-nowrap">
+        <span aria-hidden="true">—</span> <span className="sr-only">, local time </span>
+        <time>{time} PT</time>
+      </span>
     </>
   );
 }

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { Archivo, Schibsted_Grotesk } from "next/font/google";
-import Header from "./components/Header";
 import "./globals.css";
 
 // Display: name, headings and section labels. Variable, so it can be pushed wide on its width axis (.font-display).
@@ -42,7 +41,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="relative flex min-h-full flex-col bg-bg text-fg">
         <script dangerouslySetInnerHTML={{ __html: FIRST_VIEW_SCRIPT }} />
-        <Header />
         {children}
       </body>
     </html>
